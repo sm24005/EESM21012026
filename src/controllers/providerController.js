@@ -11,6 +11,8 @@ exports.createProvider = async (req, res) => {
     }
 };
 
+//ME FALTÓ EL FILTRO
+
 exports.getAllProviders = async (req, res) => {
     try {
         const providers = await Provider.find();
