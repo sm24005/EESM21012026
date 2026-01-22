@@ -1,6 +1,5 @@
 const Provider = require('../models/provider');
 
-// Crear Proveedor 
 exports.createProvider = async (req, res) => {
     try {
         const newProvider = new Provider(req.body);
@@ -11,12 +10,18 @@ exports.createProvider = async (req, res) => {
     }
 };
 
-//ME FALTÓ EL FILTRO
-
 exports.getAllProviders = async (req, res) => {
     try {
-        const providers = await Provider.find();
-        res.json(providers);
+        const { nrc, nombre } = req.query;
+        let busqueda = {};
+    if (nrc) {
+        busqueda.nrc = { $regex: nrc, $options: 'i' };
+    }
+    if (nombre) {
+            busqueda.nombre = { $regex: nombre, $options: 'i' };
+    }
+    const providers = await Provider.find(busqueda);
+    res.json(providers);
     } catch (error) {
         res.status(500).json({ error: 'Error al obtener proveedores' });
     }
